@@ -1,0 +1,15 @@
+{
+    "name": "karuppasamy-ygs/time_machine",
+    "description": "Website Time Machine for Drupal 10 & 11: preview complete historical snapshots in isolated temporary containers without modifying production.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Karuppasamy (Kps)",
+            "email": "karuppasamy@youngglobes.com"
+        }
+    ],
+    "require": {
+        "drupal/core": "^10 || ^11"
+    }
+}

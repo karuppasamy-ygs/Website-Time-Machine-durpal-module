@@ -1,0 +1,11 @@
+dashboard:
+  version: 1.x
+  css:
+    theme:
+      css/time-machine.css: {}
+  js:
+    js/time-machine.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

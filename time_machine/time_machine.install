@@ -1,0 +1,156 @@
+<?php
+
+/**
+ * @file
+ * Install, update, and schema functions for the Website Time Machine module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function time_machine_schema(): array {
+  $schema['time_machine_previews'] = [
+    'description' => 'Tracks isolated historical preview environments.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'Primary key: Unique preview ID.',
+      ],
+      'snapshot_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'Associated time_machine_snapshots.id.',
+      ],
+      'environment_id' => [
+        'type' => 'varchar',
+        'length' => 128,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'External isolated container/environment ID.',
+      ],
+      'preview_url' => [
+        'type' => 'varchar',
+        'length' => 512,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Dedicated preview URL.',
+      ],
+      'status' => [
+        'type' => 'varchar',
+        'length' => 32,
+        'not null' => TRUE,
+        'default' => 'starting',
+        'description' => 'Preview status: starting, ready, failed, stopped.',
+      ],
+      'status_message' => [
+        'type' => 'varchar',
+        'length' => 512,
+        'not null' => FALSE,
+        'default' => '',
+        'description' => 'Human-readable provisioning progress or error message.',
+      ],
+      'expires' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix timestamp when the preview environment expires.',
+      ],
+      'created' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix timestamp when the preview was requested.',
+      ],
+      'created_by' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'UID of the administrator who launched the preview.',
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'snapshot_id' => ['snapshot_id'],
+      'status' => ['status'],
+      'expires' => ['expires'],
+      'environment_id' => ['environment_id'],
+    ],
+  ];
+
+  $schema['time_machine_logs'] = [
+    'description' => 'Audit log of Time Machine preview and snapshot actions.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'Primary key: Unique log ID.',
+      ],
+      'user_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'UID of the administrator performing the action.',
+      ],
+      'action' => [
+        'type' => 'varchar',
+        'length' => 64,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Action name: preview, stop, delete, register, verify, cleanup.',
+      ],
+      'snapshot_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+        'description' => 'Related snapshot ID if applicable.',
+      ],
+      'timestamp' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix timestamp of the action.',
+      ],
+      'result' => [
+        'type' => 'varchar',
+        'length' => 32,
+        'not null' => TRUE,
+        'default' => 'success',
+        'description' => 'Action result: success or failure.',
+      ],
+      'details' => [
+        'type' => 'text',
+        'size' => 'normal',
+        'not null' => FALSE,
+        'description' => 'Additional contextual details.',
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'user_id' => ['user_id'],
+      'action' => ['action'],
+      'snapshot_id' => ['snapshot_id'],
+      'timestamp' => ['timestamp'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function time_machine_install(): void {
+  $config = \Drupal::configFactory()->getEditable('time_machine.settings');
+  if (empty($config->get('shared_secret'))) {
+    $config->set('shared_secret', bin2hex(random_bytes(32)))->save();
+  }
+}

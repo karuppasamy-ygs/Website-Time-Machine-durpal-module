@@ -1,0 +1,14 @@
+administer time machine:
+  title: 'Administer Website Time Machine'
+  description: 'Configure Time Machine settings, backup storage, retention policies, and preview service endpoints.'
+  restrict access: true
+
+manage time machine snapshots:
+  title: 'Manage Time Machine snapshots'
+  description: 'Register, verify, and delete historical website snapshots.'
+  restrict access: true
+
+access time machine previews:
+  title: 'Access Time Machine historical previews'
+  description: 'Launch, view, and stop isolated historical website previews.'
+  restrict access: true

@@ -1,0 +1,9 @@
+service_endpoint: 'http://host.docker.internal:8950'
+shared_secret: ''
+backup_storage_type: 'local'
+backup_storage_path: '/var/backups/time-machine'
+preview_ttl_minutes: 120
+retention_months: 12
+auto_cleanup_enabled: true
+production_label: 'Current Live Website'
+preview_domain_template: '{id}.preview.time-machine.local'

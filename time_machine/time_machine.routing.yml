@@ -1,0 +1,80 @@
+time_machine.dashboard:
+  path: '/admin/config/development/time-machine'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\DashboardController::build'
+    _title: 'Website Time Machine'
+  requirements:
+    _permission: 'access time machine previews'
+
+time_machine.settings:
+  path: '/admin/config/development/time-machine/settings'
+  defaults:
+    _form: '\Drupal\time_machine\Form\TimeMachineSettingsForm'
+    _title: 'Time Machine Settings'
+  requirements:
+    _permission: 'administer time machine'
+
+time_machine.snapshot_register:
+  path: '/admin/config/development/time-machine/snapshots/add'
+  defaults:
+    _form: '\Drupal\time_machine\Form\SnapshotRegisterForm'
+    _title: 'Register Historical Snapshot'
+  requirements:
+    _permission: 'manage time machine snapshots'
+
+time_machine.snapshot_verify:
+  path: '/admin/config/development/time-machine/snapshots/{snapshot_id}/verify'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\DashboardController::verifySnapshot'
+  methods: [POST]
+  requirements:
+    _permission: 'manage time machine snapshots'
+    _csrf_token: 'TRUE'
+    snapshot_id: '\d+'
+
+time_machine.snapshot_delete:
+  path: '/admin/config/development/time-machine/snapshots/{snapshot_id}/delete'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\DashboardController::deleteSnapshot'
+  methods: [POST]
+  requirements:
+    _permission: 'manage time machine snapshots'
+    _csrf_token: 'TRUE'
+    snapshot_id: '\d+'
+
+time_machine.preview_launch:
+  path: '/admin/config/development/time-machine/preview/{snapshot_id}/launch'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\PreviewController::launch'
+  methods: [POST]
+  requirements:
+    _permission: 'access time machine previews'
+    _csrf_token: 'TRUE'
+    snapshot_id: '\d+'
+
+time_machine.preview_status:
+  path: '/admin/config/development/time-machine/preview/{preview_id}/status'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\PreviewController::status'
+  methods: [GET]
+  requirements:
+    _permission: 'access time machine previews'
+    preview_id: '\d+'
+
+time_machine.preview_stop:
+  path: '/admin/config/development/time-machine/preview/{preview_id}/stop'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\PreviewController::stop'
+  methods: [POST]
+  requirements:
+    _permission: 'access time machine previews'
+    _csrf_token: 'TRUE'
+    preview_id: '\d+'
+
+time_machine.logs:
+  path: '/admin/config/development/time-machine/logs'
+  defaults:
+    _controller: '\Drupal\time_machine\Controller\DashboardController::logs'
+    _title: 'Time Machine Audit Log'
+  requirements:
+    _permission: 'administer time machine'

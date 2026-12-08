@@ -1,0 +1,171 @@
+<div class="tm-dashboard">
+  <div class="tm-header">
+    <div>
+      <h2 class="tm-title">Website Time Machine</h2>
+      <p class="tm-subtitle">Launch complete historical snapshots in isolated containers without modifying the live production website.</p>
+    </div>
+    <div class="tm-header-actions">
+      <span class="tm-badge tm-badge--enabled">Enabled</span>
+      {% if can_manage_snapshots %}
+        <a href="{{ register_url }}" class="button button--primary">+ Register Snapshot</a>
+      {% endif %}
+      {% if can_administer %}
+        <a href="{{ logs_url }}" class="button">Audit Log</a>
+        <a href="{{ settings_url }}" class="button">Settings</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if not production_info.service_configured %}
+    <div class="messages messages--warning">
+      Preview provisioning service endpoint is not configured. Configure it in <a href="{{ settings_url }}">Time Machine Settings</a>.
+    </div>
+  {% endif %}
+
+  <div class="tm-section-label">PRODUCTION WEBSITE</div>
+  <div class="tm-card tm-card--production">
+    <div class="tm-card-main">
+      <div class="tm-card-title-row">
+        <span class="tm-card-title">{{ production_info.label }}</span>
+        <span class="tm-badge tm-badge--live">Live</span>
+      </div>
+      <div class="tm-card-meta">
+        {{ production_info.current_date }} · Drupal {{ production_info.drupal_version }} · PHP {{ production_info.php_version }}
+      </div>
+      <p class="tm-card-note">Production remains completely unchanged and isolated during historical previews.</p>
+    </div>
+  </div>
+
+  <div class="tm-section-label">HISTORICAL WEBSITE SNAPSHOTS</div>
+
+  {% if snapshots is empty %}
+    <div class="tm-empty">
+      <p>No historical snapshots have been registered yet.</p>
+      {% if can_manage_snapshots %}
+        <a href="{{ register_url }}" class="button button--primary">Register your first snapshot</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="tm-snapshot-grid">
+      {% for item in snapshots %}
+        <div class="tm-card tm-snapshot-card" data-snapshot-id="{{ item.id }}">
+          <div class="tm-card-main">
+            <div class="tm-card-title-row">
+              <span class="tm-card-title">{{ item.label }}</span>
+              {% if item.status == 'verified' %}
+                <span class="tm-badge tm-badge--verified">Verified</span>
+              {% elseif item.status == 'failed' %}
+                <span class="tm-badge tm-badge--failed">Failed</span>
+              {% else %}
+                <span class="tm-badge tm-badge--pending">Pending</span>
+              {% endif %}
+            </div>
+            <div class="tm-card-meta">
+              {{ item.formatted_date }} · Full website snapshot
+              {% if item.metadata.php_version %}
+                · PHP {{ item.metadata.php_version }}
+              {% endif %}
+              {% if item.metadata.drupal_version %}
+                · Drupal {{ item.metadata.drupal_version }}
+              {% endif %}
+            </div>
+            <div class="tm-card-manifest" title="{{ item.manifest_uri }}">
+              <code>{{ item.manifest_uri }}</code>
+            </div>
+
+            {% if item.preview %}
+              {% if item.preview.status == 'starting' %}
+                <div class="tm-fullscreen-overlay"
+                     data-preview-id="{{ item.preview.id }}"
+                     data-status-url="{{ item.preview.status_url }}"
+                     data-preview-status="starting"
+                     data-snapshot-label="{{ item.label }}">
+                  <div class="tm-fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="tm-modal-title-{{ item.preview.id }}">
+                    <div class="tm-modal-eyebrow">WEBSITE TIME MACHINE</div>
+                    <h2 id="tm-modal-title-{{ item.preview.id }}" class="tm-modal-title">
+                      Provisioning {{ item.label }} Preview…
+                    </h2>
+                    <p class="tm-preview-message tm-modal-message">{{ item.preview.status_message }}</p>
+
+                    <div class="progress tm-progress tm-progress--lg" data-drupal-progress>
+                      <div class="progress__track">
+                        <div class="progress__bar" style="width: {{ item.preview.progress|default(15) }}%;"></div>
+                      </div>
+                      <div class="tm-progress-meta">
+                        <span class="tm-progress-label">Isolating container, database, files &amp; code</span>
+                        <span class="progress__percentage">{{ item.preview.progress|default(15) }}%</span>
+                      </div>
+                    </div>
+
+                    <div class="tm-modal-actions">
+                      <a href="#" target="_blank" rel="noopener noreferrer" class="button button--primary tm-open-preview-btn" hidden>
+                        Open {{ item.label }} Website ↗
+                      </a>
+                      <form method="post" action="{{ item.preview.stop_url }}" class="tm-inline-form">
+                        <button type="submit" class="button button--danger">Exit Preview</button>
+                      </form>
+                      <button type="button" class="button tm-reload-btn" hidden onclick="window.location.reload();">
+                        Return to Dashboard
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+
+              <div class="tm-preview-box tm-preview-box--{{ item.preview.status }}"
+                   data-preview-id="{{ item.preview.id }}"
+                   data-status-url="{{ item.preview.status_url }}"
+                   data-preview-status="{{ item.preview.status }}">
+                <div class="tm-preview-status-row">
+                  <strong class="tm-preview-state">
+                    {% if item.preview.status == 'ready' %}
+                      Preview Ready
+                    {% elseif item.preview.status == 'starting' %}
+                      Provisioning Preview...
+                    {% elseif item.preview.status == 'failed' %}
+                      Preview Failed
+                    {% else %}
+                      {{ item.preview.status|capitalize }}
+                    {% endif %}
+                  </strong>
+                  <span class="tm-preview-expiry">Expires: {{ item.preview.expires_formatted }}</span>
+                </div>
+                <div class="tm-preview-message">{{ item.preview.status_message }}</div>
+                <div class="tm-preview-actions">
+                  {% if item.preview.status == 'ready' and item.preview.preview_url %}
+                    <a href="{{ item.preview.preview_url }}" target="_blank" rel="noopener noreferrer" class="button button--primary">
+                      Open {{ item.label }} Website ↗
+                    </a>
+                  {% endif %}
+                  <form method="post" action="{{ item.preview.stop_url }}" class="tm-inline-form">
+                    <button type="submit" class="button button--danger">Exit Preview</button>
+                  </form>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="tm-card-actions">
+            {% if not item.preview or item.preview.status != 'ready' %}
+              <form method="post" action="{{ item.launch_url }}" class="tm-inline-form">
+                <button type="submit" class="button button--primary" {% if not item.is_verified %}title="Snapshot will be verified before launch"{% endif %}>
+                  Preview
+                </button>
+              </form>
+            {% endif %}
+            {% if can_manage_snapshots %}
+              <form method="post" action="{{ item.verify_url }}" class="tm-inline-form">
+                <button type="submit" class="button">Verify</button>
+              </form>
+              {% if not item.preview %}
+                <form method="post" action="{{ item.delete_url }}" class="tm-inline-form" onsubmit="return confirm('Delete snapshot {{ item.label }}?');">
+                  <button type="submit" class="button">Delete</button>
+                </form>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

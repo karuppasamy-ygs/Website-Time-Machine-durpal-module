@@ -1,0 +1,283 @@
+.tm-dashboard {
+  max-width: 1080px;
+  margin: 1rem 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.tm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tm-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.5rem;
+}
+
+.tm-subtitle {
+  margin: 0;
+  color: #555;
+}
+
+.tm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tm-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #666;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.tm-snapshot-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tm-card {
+  background: #fff;
+  border: 1px solid #d8dce3;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.tm-card--production {
+  border-left: 4px solid #0d7a5f;
+  background: #f8fcfa;
+}
+
+.tm-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.tm-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.tm-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.tm-card-meta {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 0.4rem;
+}
+
+.tm-card-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.tm-card-manifest {
+  font-size: 0.8rem;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tm-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.tm-inline-form {
+  display: inline-block;
+  margin: 0;
+}
+
+.tm-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tm-badge--enabled,
+.tm-badge--live,
+.tm-badge--verified {
+  background: #e3f5ec;
+  color: #0d7a5f;
+}
+
+.tm-badge--pending {
+  background: #fff4db;
+  color: #9a6700;
+}
+
+.tm-badge--failed {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.tm-preview-box {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.tm-preview-box--ready {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.tm-preview-box--starting {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.tm-preview-box--failed {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.tm-preview-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.tm-preview-expiry {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.tm-preview-message {
+  font-size: 0.875rem;
+  color: #333;
+  margin-bottom: 0.65rem;
+}
+
+.tm-preview-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tm-progress {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.tm-progress .progress__track {
+  width: 100%;
+  height: 12px;
+  background-color: #dbeafe;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tm-progress .progress__bar {
+  height: 100%;
+  background-color: #003ecc;
+  transition: width 0.4s ease;
+  border-radius: 999px;
+}
+
+.tm-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.tm-fullscreen-modal {
+  width: 100%;
+  max-width: 620px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border: 1px solid #e2e8f0;
+}
+
+.tm-modal-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #003ecc;
+  margin-bottom: 0.4rem;
+}
+
+.tm-modal-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.4rem;
+  color: #0f172a;
+}
+
+.tm-modal-message {
+  font-size: 0.95rem;
+  color: #334155;
+  margin: 0 0 1.25rem 0;
+}
+
+.tm-progress--lg .progress__track {
+  height: 16px;
+}
+
+.tm-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.tm-progress-label {
+  font-weight: 500;
+  color: #475569;
+}
+
+.tm-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.tm-empty {
+  padding: 2rem;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #fafafa;
+}

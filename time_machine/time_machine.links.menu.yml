@@ -1,0 +1,6 @@
+time_machine.dashboard:
+  title: 'Website Time Machine'
+  description: 'View and launch historical website snapshots in isolated preview environments.'
+  parent: system.admin_config_development
+  route_name: time_machine.dashboard
+  weight: 10

@@ -1,0 +1,31 @@
+time_machine.settings:
+  type: config_object
+  label: 'Website Time Machine settings'
+  mapping:
+    service_endpoint:
+      type: uri
+      label: 'Preview provisioning service URL'
+    shared_secret:
+      type: string
+      label: 'HMAC shared secret'
+    backup_storage_type:
+      type: string
+      label: 'Backup storage type'
+    backup_storage_path:
+      type: string
+      label: 'Backup storage path or bucket URI'
+    preview_ttl_minutes:
+      type: integer
+      label: 'Preview expiration in minutes'
+    retention_months:
+      type: integer
+      label: 'Snapshot retention in months'
+    auto_cleanup_enabled:
+      type: boolean
+      label: 'Enable automatic expired preview cleanup'
+    production_label:
+      type: label
+      label: 'Production website label'
+    preview_domain_template:
+      type: string
+      label: 'Preview hostname template'

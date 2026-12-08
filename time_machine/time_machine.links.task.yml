@@ -1,0 +1,17 @@
+time_machine.dashboard:
+  route_name: time_machine.dashboard
+  title: 'Snapshots & Previews'
+  base_route: time_machine.dashboard
+  weight: 0
+
+time_machine.settings:
+  route_name: time_machine.settings
+  title: 'Settings'
+  base_route: time_machine.dashboard
+  weight: 10
+
+time_machine.logs:
+  route_name: time_machine.logs
+  title: 'Audit Log'
+  base_route: time_machine.dashboard
+  weight: 20

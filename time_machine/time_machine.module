@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for the Website Time Machine module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function time_machine_theme(): array {
+  return [
+    'time_machine_dashboard' => [
+      'variables' => [
+        'snapshots' => [],
+        'active_previews' => [],
+        'production_info' => [],
+        'can_manage_snapshots' => FALSE,
+        'can_administer' => FALSE,
+        'register_url' => '',
+        'settings_url' => '',
+        'logs_url' => '',
+      ],
+      'template' => 'time-machine-dashboard',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_cron().
+ */
+function time_machine_cron(): void {
+  $config = \Drupal::config('time_machine.settings');
+
+  /** @var \Drupal\time_machine\Service\PreviewManager $preview_manager */
+  $preview_manager = \Drupal::service('time_machine.preview_manager');
+
+  if ($config->get('auto_cleanup_enabled')) {
+    $preview_manager->cleanupExpiredPreviews();
+  }
+
+  $retention_months = (int) $config->get('retention_months');
+  if ($retention_months > 0) {
+    /** @var \Drupal\time_machine\Service\SnapshotManager $snapshot_manager */
+    $snapshot_manager = \Drupal::service('time_machine.snapshot_manager');
+    $snapshot_manager->enforceRetention($retention_months);
+  }
+}

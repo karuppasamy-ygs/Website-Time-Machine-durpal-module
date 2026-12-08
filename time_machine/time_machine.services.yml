@@ -1,0 +1,51 @@
+services:
+  time_machine.audit_logger:
+    class: Drupal\time_machine\Service\AuditLogger
+    arguments:
+      - '@database'
+      - '@current_user'
+      - '@datetime.time'
+
+  time_machine.preview_api_client:
+    class: Drupal\time_machine\Service\PreviewApiClient
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@datetime.time'
+      - '@logger.channel.default'
+
+  time_machine.snapshot_verifier:
+    class: Drupal\time_machine\Service\SnapshotVerifier
+    arguments:
+      - '@time_machine.preview_api_client'
+      - '@time_machine.audit_logger'
+
+  time_machine.snapshot_manager:
+    class: Drupal\time_machine\Service\SnapshotManager
+    arguments:
+      - '@entity_type.manager'
+      - '@database'
+      - '@datetime.time'
+      - '@time_machine.audit_logger'
+
+  time_machine.snapshot_generator:
+    class: Drupal\time_machine\Service\SnapshotGenerator
+    arguments:
+      - '@database'
+      - '@config.factory'
+      - '@file_system'
+      - '@time_machine.snapshot_manager'
+      - '@time_machine.snapshot_verifier'
+
+  time_machine.preview_manager:
+    class: Drupal\time_machine\Service\PreviewManager
+    arguments:
+      - '@database'
+      - '@config.factory'
+      - '@current_user'
+      - '@datetime.time'
+      - '@queue'
+      - '@time_machine.snapshot_manager'
+      - '@time_machine.snapshot_verifier'
+      - '@time_machine.preview_api_client'
+      - '@time_machine.audit_logger'
